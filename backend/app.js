@@ -3,6 +3,12 @@ const router = new Router();
 const auth = require('./auth.js');
 const isAuth = require('./isAuth.js');
 const messages = require('./message.js');
+const cors = require('cors');
+const corsMiddleware = cors({
+    origin: "*",
+    methods: ['GET','POST','PUT','DELETE','PATCH','OPTIONS'],
+    allowedHeaders: "*"
+})
 
 router.get('/user', (req, res) => {
     res.writeHead(200, { 'Content-type': 'application/json' });
@@ -29,26 +35,29 @@ router.post('/message', isAuth, messages.send);
 router.get('/message', isAuth, messages.get);
 
 const app = async (req, res) => {
-    try {
-        let body = '';
-        req.on('data', (chunk) => {
-            body += chunk;
-        });
-        req.on('end', async () => {
-            if (body) {
-                req.body = JSON.parse(body);
+    corsMiddleware(req, res, async () => {
+        try {
+            let body = '';
+            req.on('data', (chunk) => {
+                body += chunk;
+            });
+            req.on('end', async () => {
+                if (body) {
+                    req.body = JSON.parse(body);
+                }
+                await router.handle(req, res);
+
+            })
+
+        } catch (error) {
+            console.error(error);
+            if (!res.headersSent) {
+                res.writeHead(500);
             }
-            await router.handle(req, res);
-
-        })
-
-    } catch (error) {
-        console.error(error);
-        if (!res.headersSent) {
-            res.writeHead(500);
+            res.end();
         }
-        res.end();
-    }
+    })
+
 }
 
 module.exports = app;
