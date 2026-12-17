@@ -1,8 +1,9 @@
 const signinButton = document.querySelector("#signin");
 const loginButton = document.querySelector("#login");
+let config = require('./config');
 
 signinButton.addEventListener('click',async function(){
-    let result = await fetch('http://localhost:3000/signin',{
+    let result = await fetch('${config.protocol}://${config.server}:3000/signin',{
         method: "POST",
         headers: {
             "Content-Type":"application/json"
@@ -16,7 +17,7 @@ signinButton.addEventListener('click',async function(){
 });
 
 loginButton.addEventListener('click',async function(){
-    let result = await fetch('http://localhost:3000/login',{
+    let result = await fetch('${config.protocol}://${config.server}:3000/login',{
         method: "POST",
         headers: {
             "Content-Type":"application/json"
