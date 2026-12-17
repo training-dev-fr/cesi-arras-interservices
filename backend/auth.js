@@ -43,3 +43,13 @@ exports.login = (req, res) => {
     },"pgierhipuhréçgjà_veuçhgà_j");
     res.end(token);
 }
+
+exports.getById = (id) => {
+    let user = users.find(u => u.id === id);
+    if(!user){
+        throw new Error("User not found");
+    }
+    return {
+        email: user.email
+    }
+}

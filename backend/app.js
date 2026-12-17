@@ -1,7 +1,8 @@
 const Router = require('./router');
 const router = new Router();
 const auth = require('./auth.js');
-const isAuth =require('./isAuth.js');
+const isAuth = require('./isAuth.js');
+const messages = require('./message.js');
 
 router.get('/user', (req, res) => {
     res.writeHead(200, { 'Content-type': 'application/json' });
@@ -14,7 +15,7 @@ router.get('/user', (req, res) => {
 });
 
 router.post('/product', (req, res) => {
-    if(!isAuth(req,res)){
+    if (!isAuth(req, res)) {
         res.writeHead(401, { 'Content-type': 'application/json' });
         return res.end('{"message":"Vous n\'êtes pas authentifié"}');
     }
@@ -22,23 +23,28 @@ router.post('/product', (req, res) => {
     return res.end('{"message":"Produit créé"}');
 });
 
-router.post('/signin',auth.signin);
-router.post('/login',auth.login);
+router.post('/signin', auth.signin);
+router.post('/login', auth.login);
+router.post('/message', isAuth, messages.send);
+router.get('/message', isAuth, messages.get);
 
-const app = async (req,res) => {
-    try{
+const app = async (req, res) => {
+    try {
         let body = '';
-        req.on('data',(chunk) => {
+        req.on('data', (chunk) => {
             body += chunk;
         });
         req.on('end', async () => {
-            req.body = JSON.parse(body);
-            await router.handle(req,res);
+            if (body) {
+                req.body = JSON.parse(body);
+            }
+            await router.handle(req, res);
+
         })
-        
-    }catch(error){
+
+    } catch (error) {
         console.error(error);
-        if(!res.headersSent){
+        if (!res.headersSent) {
             res.writeHead(500);
         }
         res.end();
