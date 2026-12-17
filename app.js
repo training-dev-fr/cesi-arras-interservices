@@ -1,6 +1,7 @@
 const Router = require('./router');
 const router = new Router();
 const auth = require('./auth.js');
+const isAuth =require('./isAuth.js');
 
 router.get('/user', (req, res) => {
     res.writeHead(200, { 'Content-type': 'application/json' });
@@ -13,6 +14,10 @@ router.get('/user', (req, res) => {
 });
 
 router.post('/product', (req, res) => {
+    if(!isAuth(req,res)){
+        res.writeHead(401, { 'Content-type': 'application/json' });
+        return res.end('{"message":"Vous n\'êtes pas authentifié"}');
+    }
     res.writeHead(201, { 'Content-type': 'application/json' });
     return res.end('{"message":"Produit créé"}');
 });
