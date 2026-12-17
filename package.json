@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "argon2": "^0.45.3",
+    "jsonwebtoken": "^9.0.3"
+  }
+}
