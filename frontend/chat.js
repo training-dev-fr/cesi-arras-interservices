@@ -1,6 +1,6 @@
 let sendButton = document.querySelector('#send-message');
 let message = document.querySelector('#new-message');
-let config = require('./config');
+import config from './config.js';
 
 const socket = io(`${config.protocol}://${config.server}:3000`);
 
@@ -20,7 +20,7 @@ socket.on('new-message', (data) => {
 })
 
 sendButton.addEventListener('click', async function () {
-    let result = await fetch('${config.protocol}://${config.server}:3000/message', {
+    let result = await fetch(`${config.protocol}://${config.server}:3000/message`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
