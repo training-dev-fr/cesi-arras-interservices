@@ -1,17 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Discussion</title>
     <link rel="stylesheet" href="chat.css">
 </head>
 <body>
-    <div class="message"></div>
-    <div class="message-form">
-        <input type="text" name="new-message" id="new-message">
-        <button id="send-message">Envoyer</button>
-    </div>
+    <main class="chat">
+        <header class="chat-header">
+            <div class="chat-icon" aria-hidden="true">✦</div>
+            <div>
+                <p class="eyebrow">ESPACE DE DISCUSSION</p>
+                <h1>Le salon</h1>
+                <p class="chat-subtitle">Un endroit pour échanger ensemble.</p>
+            </div>
+        </header>
+        <div class="message" aria-live="polite"></div>
+        <div class="message-form">
+            <label class="visually-hidden" for="new-message">Votre message</label>
+            <input type="text" name="new-message" id="new-message" placeholder="Écrivez votre message…" autocomplete="off">
+            <button id="send-message">Envoyer <span aria-hidden="true">↗</span></button>
+        </div>
+    </main>
     <script src="https://cdn.jsdelivr.net/npm/socket.io-client@4.8.4/dist/socket.io.min.js"></script>
     <script src="chat.js" type="module"></script>
 </body>

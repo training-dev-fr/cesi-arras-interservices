@@ -1,32 +1,111 @@
-*{
+* {
     box-sizing: border-box;
 }
 
-body{
-    width: 100%;
-    height: 100vh;
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 32px;
+    color: #24233a;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 15% 15%, #e9ddff, transparent 38%),
+                radial-gradient(circle at 85% 85%, #d7e8ff, transparent 36%), #f5f4fb;
 }
 
-.message{
-    width: 100%;
-    height: calc(100% - 52px);
-}
-
-.message-form{
-    width: 100%;
-    height: 52px;
-}
-
-.message-form input{
-    width: 79%;
-}
-
-.message-form button{
-    width:20%;
-}
-
-.mess{
+.chat {
     display: flex;
     flex-direction: column;
+    width: min(100%, 820px);
+    height: min(760px, calc(100dvh - 64px));
+    min-height: 360px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(98, 79, 156, .1);
+    border-radius: 24px;
+    box-shadow: 0 24px 70px rgba(58, 45, 99, .13);
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 26px 30px;
+    border-bottom: 1px solid #efedf5;
+}
+
+.chat-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 52px;
+    height: 52px;
+    border-radius: 17px;
+    color: #fff;
+    background: linear-gradient(135deg, #9b7cf2, #6c55cf);
+    font-size: 25px;
+}
+
+.eyebrow {
+    margin: 0 0 3px;
+    color: #8570c5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .13em;
+}
+
+h1 { margin: 0; font-size: 21px; line-height: 1.2; }
+.chat-subtitle { margin: 4px 0 0; color: #9290a3; font-size: 13px; }
+
+.chat > .message {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 30px;
+    background: #fbfaff;
+}
+
+.chat > .message:empty::before {
+    content: "La conversation commence ici. Dites bonjour !";
+    display: block;
+    margin-top: 24px;
+    color: #a4a0b2;
+    text-align: center;
+    font-size: 14px;
+}
+
+.mess {
+    width: fit-content;
+    max-width: min(85%, 520px);
+    padding: 15px 18px;
+    border: 1px solid #eeeaf8;
+    border-radius: 5px 18px 18px 18px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(55, 42, 94, .05);
+}
+
+.mess .header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 8px; }
+.mess .user { color: #715bc2; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.mess .date { color: #aaa6b7; font-size: 11px; }
+.mess .message { color: #4a485c; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.message-form { display: flex; gap: 12px; padding: 20px 24px; border-top: 1px solid #efedf5; }
+.message-form input { flex: 1; min-width: 0; padding: 14px 16px; border: 1px solid #e8e5f1; border-radius: 12px; background: #f9f8fc; color: #24233a; font: inherit; outline: none; }
+.message-form input::placeholder { color: #aaa6b7; }
+.message-form input:focus { border-color: #9c89e4; box-shadow: 0 0 0 3px #eeeafd; }
+.message-form button { padding: 0 20px; border: 0; border-radius: 12px; background: #725bd1; color: white; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.message-form button:hover { background: #6048be; }
+.message-form button:focus-visible { outline: 3px solid #b5a5f2; outline-offset: 3px; }
+.message-form button span { margin-left: 5px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 600px) {
+    body { display: block; padding: 0; }
+    .chat { width: 100%; height: 100dvh; min-height: 0; border: 0; border-radius: 0; }
+    .chat-header { padding: 20px; }
+    .chat > .message { padding: 20px; }
+    .message-form { padding: 14px; }
+    .message-form button { padding: 0 15px; }
+    .mess { max-width: 95%; }
 }

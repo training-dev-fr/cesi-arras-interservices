@@ -10,7 +10,7 @@ socket.on('connect', () => {
 
 socket.on('new-message', (data) => {
     data = JSON.parse(data);
-    document.querySelector('.message').innerHTML = `<div class="mess">
+    document.querySelector('.message').innerHTML += `<div class="mess">
                                                             <div class="header">
                                                                 <div class="user">${data.email}</div>
                                                                 <div class="date">${(new Date(data.date).toLocaleDateString())}</div>
